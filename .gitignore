@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+
+# Build outputs
+build/
+
+# Environment files
+.env
+.env.*
+
+# Operating system
+.DS_Store
