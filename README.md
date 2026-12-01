@@ -1,80 +1,176 @@
-# Advent Marathon — downloadable source
+# 🎄 Advent Marathon
 
-This is the complete offline Expo app, including the renamed Advent Marathon
-screens and per-day recommended/logged distances. This download is source code,
-not an APK. No Android binary has been compiled or signed.
+A simple running challenge: complete a marathon distance (42.2 km) over the 24 days of Advent.
 
-## Requirements
+Advent Marathon helps you keep track of your daily runs, monitor your progress towards the marathon target, and automatically adjust how far you need to run each remaining day.
 
-- Node.js 24 LTS.
-- pnpm 10.26.1 (the packageManager field pins the version).
-- For testing on your Android phone: a compatible Expo Go installation.
-- For native compilation: the Android development prerequisites described in
-  Expo's Android documentation (Android Studio, Android SDK and the supported JDK).
+Built as a lightweight Android app, with a festive calendar interface and offline progress tracking.
 
-## Run locally
+## Features
 
-Extract the ZIP, open a terminal inside the advent-marathon-source folder, then:
+- **24-day Advent calendar** – Track your running progress from 1–24 December.
+- **Daily distance logging** – Record, edit and delete running distances for individual days.
+- **Dynamic daily targets** – Automatically calculates the average distance needed on each remaining running day to reach your marathon target.
+- **Flexible rest days** – Designate days off and automatically redistribute the remaining distance across eligible days.
+- **Customisable challenge** – Change the marathon distance target and challenge start and end dates.
+- **Progress tracking** – See your total distance, remaining distance and percentage towards the marathon.
+- **Achievements and milestones** – Track key milestones along the way, including 10 km, half marathon, 30 km and marathon completion.
+- **Offline operation** – No account, subscription or internet connection required.
+- **Persistent storage** – Running entries and challenge settings are saved locally on your device.
 
-```sh
+## How it works
+
+The default challenge is to run 42.2 km between 1 and 24 December.
+
+Each time a distance is logged, the app recalculates the remaining distance and divides it across the eligible running days left in the challenge.
+
+For example:
+
+- Marathon target: 42.2 km
+- Distance completed: 10 km
+- Distance remaining: 32.2 km
+- Eligible running days remaining: 10
+- Recommended daily distance: 3.22 km
+
+Rest days and days already completed are excluded from the calculation. Previous running entries can be edited or deleted, with progress automatically recalculated.
+
+The challenge target and date range can be customised in Settings.
+
+## Technology
+
+The app is built using:
+
+- **React Native** – Cross-platform mobile application framework.
+- **Expo** – Application development and native build tooling.
+- **TypeScript** – Application logic and type safety.
+- **Expo Router** – Screen navigation.
+- **AsyncStorage** – Persistent local storage of challenge data.
+- **EAS Build** – Cloud builds for installable Android APKs.
+
+The app currently operates entirely on-device. There is no backend, user account system or cloud synchronisation. Each installation maintains its own independent challenge data.
+
+## Getting started
+
+### Requirements
+
+- Node.js 24 LTS
+- pnpm 10.26.1
+
+### Install dependencies
+
+Clone the repository:
+
+```bash
+git clone https://github.com/teapowell/adventmarathon.git
+cd adventmarathon
+```
+
+Install dependencies:
+
+```bash
 pnpm install --frozen-lockfile
+```
+
+### Run the app
+
+Start the Expo development server:
+
+```bash
 pnpm start
 ```
 
-Your computer and Android phone should be on the same Wi-Fi network. Scan the
-terminal QR code from Expo Go. Allow local-network/firewall access if requested.
-The app uses Expo SDK 58; use an Expo Go version compatible with that SDK.
+Install Expo Go on an Android device and scan the QR code displayed in the terminal. Your computer and phone should be connected to the same Wi-Fi network.
 
-No Replit account, GitHub connection, database, environment variables or API keys
-are needed for this local development command. The retained "dev" script is the
-original Replit-managed command; use "pnpm start", not "pnpm dev", on your computer.
-Dependencies must be downloaded initially. After that, challenge data and all
-challenge features are local. Expo Go still uses the development server; a
-standalone release bundles the application for independent offline use.
+Use an Expo Go version compatible with the project's Expo SDK.
 
-## Check the source
+### Run checks
 
-```sh
+TypeScript type checking:
+
+```bash
 pnpm typecheck
+```
+
+Run the automated tests:
+
+```bash
 pnpm test
 ```
 
-The calculation tests cover rest dates, retrospective edits, deletion, target
-completion, date-range changes, decimal arithmetic and saved-state validation.
+The tests cover distance calculations, rest days, retrospective edits, deletion, target completion, date ranges, decimal precision and saved-state validation.
 
-## Android APK
+## Building an Android APK
 
-The included eas.json has a "preview" profile configured for an internal,
-standalone APK, not an AAB and not a development client.
+The project includes an Expo Application Services (EAS) configuration for producing a standalone Android APK.
 
-Follow the current official Android build and signing documentation for your
-chosen local or hosted build route:
+Log in to Expo:
 
-- https://docs.expo.dev/guides/local-app-development/
-- https://docs.expo.dev/build-reference/apk/
-- https://docs.expo.dev/build-reference/local-builds/
+```bash
+pnpm dlx eas-cli@latest login
+```
 
-This standalone export has its package.json at the root, so it is not necessary
-to use the original workspace's artifacts/december-marathon base directory.
-If connecting it to an existing Expo project, use that project's actual identity
-and project ID rather than inventing one. The application currently retains its
-original Expo slug, "december-marathon"; the visible name is "Advent Marathon".
+Build the Android application:
 
-Keep Android package "com.decembermarathon.app" and the same signing key for
-future updates. Do not share signing keys or put them in source control.
-Install updates without uninstalling or clearing storage to preserve saved runs.
-Expo Go data does not automatically transfer into a standalone app installation.
+```bash
+pnpm dlx eas-cli@latest build --platform android --profile preview
+```
 
-## Source layout
+The `preview` profile produces an installable APK using internal distribution.
 
-- app/: calendar, day editor, settings and milestones.
-- context/: serialized local persistence with AsyncStorage.
-- lib/challenge.ts: validation and distance calculations.
-- constants/: the sage, teal, forest, terracotta and lime palette.
-- assets/: app icon, fonts/images used by the project.
-- tests/: eleven calculation and saved-state checks.
+Once the build completes, Expo provides a download and installation link. This can be shared with other Android users without publishing the app on Google Play.
 
-The download excludes secrets, device data, node_modules, caches, Git history
-and unrelated backend/design projects. Dependencies are pinned to the versions
-installed in the working project. The unused generated backend client reference
-was removed from this export only; the running Replit app was not changed.
+See the [Expo EAS Build documentation](https://docs.expo.dev/build/introduction/) for further information.
+
+## Data and privacy
+
+All challenge data is stored locally on the device using AsyncStorage.
+
+- No personal account or registration is required.
+- Running distances and settings are not sent to a server.
+- The app works without an internet connection once installed.
+- Uninstalling the app or clearing its application data may remove saved progress.
+- Installing an update over an existing installation should preserve saved progress.
+
+There is currently no automatic backup or synchronisation between devices.
+
+## Project structure
+
+```text
+adventmarathon/
+├── app/                  # Application screens
+│   ├── Calendar          # Advent calendar and progress
+│   ├── Day editor        # Daily running entries
+│   ├── Settings          # Challenge configuration
+│   └── Milestones        # Achievements
+├── assets/
+│   └── images/           # App icons and visual assets
+├── components/           # Reusable UI components
+├── constants/            # Colours and design constants
+├── context/              # Challenge state and persistence
+├── hooks/                # Reusable React hooks
+├── lib/
+│   └── challenge.ts      # Challenge calculations and validation
+├── tests/                # Automated calculation tests
+├── app.json              # Expo application configuration
+├── eas.json              # Android build configuration
+├── package.json          # Dependencies and scripts
+└── README.md
+```
+
+## Future development
+
+Potential future improvements include:
+
+- Shared challenges and family leaderboards.
+- Cloud synchronisation between devices.
+- Additional achievements and challenge options.
+- Running activity integrations.
+
+## AI-assisted development
+
+Advent Marathon was developed with the assistance of AI tools, including OpenAI ChatGPT and Replit Agent.
+
+AI was used to support application design, code generation, implementation, troubleshooting and documentation. The project is human-directed, with functionality and design decisions guided by the project maintainer.
+
+The project is an example of using AI-assisted development to turn a simple idea into a working mobile application.
+
